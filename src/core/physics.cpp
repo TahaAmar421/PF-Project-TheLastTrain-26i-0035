@@ -16,8 +16,6 @@ return true;
 }
 return false;
 }
-
-
 bool removeItem(char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount, char itemSymbol)
 {
 for (int i=0; i<inventoryCount; i++){
@@ -30,4 +28,12 @@ return true;
 }
 }
 return false;
+}
+void applyResourceDelta(int& energy, int& time, int deltaEnergy, int deltaTime)
+{
+    energy+=deltaEnergy;
+    time+=deltaTime;
+}
+void applyScoreDelta(int& score, int deltaScore){
+    score+=deltaScore;
 }
