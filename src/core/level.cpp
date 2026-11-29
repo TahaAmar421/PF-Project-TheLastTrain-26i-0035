@@ -38,9 +38,7 @@ const char* getEntityName(char entitySymbol) {
         case ENT_OBSERVATION_TOKEN: 
         return "Observation Token";
         default:                    
-        return "Unknown";}
-}
-
+        return "Unknown";}}
 bool validateStartingRoom(int startFloor, int startRoom,const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1]) {
     (void)horizontalConn;
     if(startFloor< 1||startFloor >NUM_FLOORS)     
@@ -70,10 +68,10 @@ bool loadBuildingMap(const char* filename,char horizontalConn[NUM_FLOORS][ROOMS_
     std::ifstream file(filename);
     if (!file) 
     return false;
-    for(int f = 0;f <NUM_FLOORS;f++) {
-        for(int r= 0; r <ROOMS_PER_FLOOR-1; r++) 
+    for(int f = 0;f<NUM_FLOORS;f++) {
+        for(int r= 0;r <ROOMS_PER_FLOOR-1; r++) 
         horizontalConn[f][r] =CONN_NONE;
-        for(int r=0;r < ROOMS_PER_FLOOR;r++)     
+        for(int r=0;r<ROOMS_PER_FLOOR;r++)     
         entityCounts[f][r]=0; }
     char line[MAX_LINE_LEN];
     char entityLine[MAX_LINE_LEN];
@@ -82,7 +80,7 @@ bool loadBuildingMap(const char* filename,char horizontalConn[NUM_FLOORS][ROOMS_
     while(floorsDone <NUM_FLOORS && file.getline(line, MAX_LINE_LEN)) {
         int len =(int)std::strlen(line);
         int floorNum = -1;
-        for (int c =0; c+4 < len; c++) {
+        for (int c =0;c+4 < len; c++) {
             if (line[c]=='F'&& line[c+1]>='1' &&line[c+1]<='5'&&line[c+2]=='-'&& line[c+3]=='R'&&line[c+4]=='1') {
                 floorNum =line[c+1] - '0';
                 break;}
@@ -95,8 +93,8 @@ bool loadBuildingMap(const char* filename,char horizontalConn[NUM_FLOORS][ROOMS_
             int roomNum =line[c+4] -'0';
             if(roomNum>= 2&&roomNum<=ROOMS_PER_FLOOR) {
                 int k =c - 1;
-                while(k >=0 &&line[k]==' ') k--;
-                if (k >= 0) 
+                while(k>=0 &&line[k]==' ') k--;
+                if (k>= 0) 
                 horizontalConn[f][roomNum - 2]= line[k];}
         }
         }
@@ -109,7 +107,7 @@ bool loadBuildingMap(const char* filename,char horizontalConn[NUM_FLOORS][ROOMS_
                 char ch=entityLine[col];
                 if (!stringEquals(getEntityName(ch),"Unknown")) {
                     int n=entityCounts[f][r];
-                        if(n < MAX_ENTITIES_PER_ROOM){
+                        if(n <MAX_ENTITIES_PER_ROOM){
                             roomEntities[f][r][n] = ch;
                             entityCounts[f][r] = n + 1;}
                 }

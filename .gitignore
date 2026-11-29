@@ -1,0 +1,6 @@
+# build artifacts
+last_train
+*.o
+# macOS / LibreOffice junk
+.DS_Store
+.~*
