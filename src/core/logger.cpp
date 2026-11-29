@@ -5,6 +5,7 @@ bool saveGameStateToFile(const char* filename,int playerFloor, int playerRoom,in
     if (!file) 
     return false;
 file<<playerFloor<<" "<<playerRoom<<" " <<energy<< " "<<time<< " "<< score<< " "<<emergencyTripsLeft <<"\n";
+file << inventoryCount << "\n";  
 for (int i=0;i <inventoryCount;i++)
 file<<inventory[i]<< " ";
 file << "\n";

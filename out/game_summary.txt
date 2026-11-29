@@ -1,0 +1,23 @@
+=== THE LAST TRAIN - SESSION SUMMARY ===
+Result:VICTORY
+Final Score: 520
+Energy Left: 16
+Time Left: 17
+
+Objective Checklist:
+  [X] Master Key
+  [X] Clue 4
+  [X] Clue 2
+  [X] Clue 7
+  [X] Cabinet Unlocked
+  [X] Train Key
+  [X] Fuse Collected
+  [X] FuseInstalled
+  [X] Lift Pass
+  [ ] Lift 2 Active
+  [X] Passenger Rescued
+  [X] Cat Carrier
+  [X] Cat Secured
+  [X] Train Prepared
+  [X] Mission Won
+  [ ] Mission Failed
